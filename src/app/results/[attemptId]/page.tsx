@@ -5,6 +5,8 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { attemptsStore } from "@/lib/attempts-store";
 
+export const dynamic = "force-dynamic";
+
 export default async function ResultsPage({
   params,
 }: {
