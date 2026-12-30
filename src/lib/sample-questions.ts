@@ -1,0 +1,122 @@
+export type QuestionType =
+  | "SINGLE_CORRECT"
+  | "MULTIPLE_CORRECT"
+  | "NUMERICAL"
+  | "PASSAGE";
+
+export interface SampleQuestion {
+  id: string;
+  sectionName: string;
+  type: QuestionType;
+  passageTitle?: string;
+  passageText?: string;
+  prompt: string;
+  options?: { id: string; text: string }[];
+  correctAnswer: string | string[]; // Never sent to client before submission
+  explanation: string; // Never sent to client before submission
+  marksPositive: number;
+  marksNegative: number;
+  marksPartial?: number;
+}
+
+export type SanitizedQuestion = Omit<
+  SampleQuestion,
+  "correctAnswer" | "explanation"
+>;
+
+// Clearly labelled original sample questions written for demonstration
+export const SAMPLE_QUESTIONS: SampleQuestion[] = [
+  {
+    id: "q1",
+    sectionName: "VARC",
+    type: "PASSAGE",
+    passageTitle: "Sample Passage — Urban Microclimates",
+    passageText:
+      "Urban areas often experience higher temperatures than surrounding rural landscapes, a phenomenon known as the urban heat island effect. Increasing tree canopy cover and using reflective roofing materials can measurably reduce peak afternoon surface temperatures.",
+    prompt:
+      "According to the sample passage, which two interventions help reduce peak afternoon surface temperatures in cities?",
+    options: [
+      { id: "A", text: "Expanding asphalt roads and glass facades" },
+      { id: "B", text: "Increasing tree canopy cover and reflective roofing" },
+      { id: "C", text: "Reducing public transit and increasing parking lots" },
+      { id: "D", text: "Replacing parks with commercial complexes" },
+    ],
+    correctAnswer: "B",
+    explanation:
+      "The passage explicitly states that increasing tree canopy cover and using reflective roofing materials reduce peak afternoon surface temperatures.",
+    marksPositive: 3,
+    marksNegative: 1,
+  },
+  {
+    id: "q2",
+    sectionName: "DILR",
+    type: "SINGLE_CORRECT",
+    prompt:
+      "In a sample survey of 100 students, 60 like Mathematics, 50 like Physics, and 20 like neither. How many students like both Mathematics and Physics?",
+    options: [
+      { id: "A", text: "20" },
+      { id: "B", text: "30" },
+      { id: "C", text: "40" },
+      { id: "D", text: "10" },
+    ],
+    correctAnswer: "B",
+    explanation:
+      "Students liking at least one = 100 - 20 = 80. Both = 60 + 50 - 80 = 30.",
+    marksPositive: 3,
+    marksNegative: 1,
+  },
+  {
+    id: "q3",
+    sectionName: "QA",
+    type: "NUMERICAL",
+    prompt:
+      "Sample Question: Solve for the positive root of $x^2 - 5x + 6 = 0$ that is greater than $2$.",
+    correctAnswer: "3",
+    explanation:
+      "Factoring gives $(x - 2)(x - 3) = 0$, so the roots are $2$ and $3$. The root greater than $2$ is $3$.",
+    marksPositive: 3,
+    marksNegative: 0,
+  },
+  {
+    id: "q4",
+    sectionName: "QA",
+    type: "MULTIPLE_CORRECT",
+    prompt:
+      "Sample Question: Which of the following values of $x$ satisfy $x^2 - 9 = 0$? (Select all that apply)",
+    options: [
+      { id: "A", text: "$-3$" },
+      { id: "B", text: "$0$" },
+      { id: "C", text: "$3$" },
+      { id: "D", text: "$9$" },
+    ],
+    correctAnswer: ["A", "C"],
+    explanation: "$x^2 = 9$ gives $x = 3$ and $x = -3$.",
+    marksPositive: 4,
+    marksNegative: 1,
+    marksPartial: 2,
+  },
+  {
+    id: "q5",
+    sectionName: "QA",
+    type: "SINGLE_CORRECT",
+    prompt:
+      "Sample Question: Evaluate the definite integral $\\int_0^1 3x^2 \\, dx$.",
+    options: [
+      { id: "A", text: "$0$" },
+      { id: "B", text: "$1$" },
+      { id: "C", text: "$2$" },
+      { id: "D", text: "$3$" },
+    ],
+    correctAnswer: "B",
+    explanation:
+      "The antiderivative of $3x^2$ is $x^3$. Evaluating from $0$ to $1$ gives $1^3 - 0^3 = 1$.",
+    marksPositive: 3,
+    marksNegative: 1,
+  },
+];
+
+export function getSanitizedQuestions(): SanitizedQuestion[] {
+  return SAMPLE_QUESTIONS.map(
+    ({ correctAnswer: _c, explanation: _e, ...rest }) => rest
+  );
+}
