@@ -161,7 +161,7 @@ export default function MockTestsPage() {
                 <div className="mt-6 flex items-center gap-2.5">
                   <Link
                     href={`/lead?exam=${mock.examSlug}&mock=${mock.slug}`}
-                    className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-[#0B1020] px-4 font-heading text-sm font-semibold text-white shadow-[0_4px_0_#334155] transition hover:bg-[#4F46E5] hover:shadow-[0_4px_0_#3730A3] active:translate-y-0.5 active:shadow-[0_2px_0_#334155]"
+                    className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl border-2 border-[#0B1020] bg-[#EEF2FF] px-4 font-heading text-sm font-bold text-[#0B1020] shadow-[4px_4px_0_#0B1020] transition hover:bg-[#4F46E5] hover:text-white active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0B1020]"
                   >
                     Start Test
                     <ArrowRight className="ml-1.5 h-4 w-4" strokeWidth={1.75} />
