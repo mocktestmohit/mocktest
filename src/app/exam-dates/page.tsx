@@ -7,7 +7,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { EXAMS } from "@/lib/exams-data";
 
-type DateTab = "Management" | "Undergraduate" | "Medical" | "Other Postgraduate";
+type DateTab = "Management";
 
 interface ExamDateRow {
   slug: string;
@@ -46,11 +46,8 @@ const CONDUCTING_BODIES: Record<string, string> = {
   "clat-pg": "Consortium of NLUs",
 };
 
-function mapTab(slug: string, cat: string): DateTab {
-  if (slug === "cuet-pg" || slug === "clat-pg") return "Other Postgraduate";
-  if (cat === "management") return "Management";
-  if (cat === "medical") return "Medical";
-  return "Undergraduate";
+function mapTab(_slug: string, _cat: string): DateTab {
+  return "Management";
 }
 
 function getIndiaTodayISO(): string {
@@ -85,6 +82,42 @@ const STATUS_STYLES: Record<DateStatus, string> = {
   "Exam Over": "bg-slate-100 text-slate-500",
 };
 
+const OFFICIAL_2027_DATES: Record<
+  string,
+  { regStart: string; regEnd: string; examDate: string; fee: string }
+> = {
+  "mah-mba-cet": {
+    regStart: "2026-12-20",
+    regEnd: "2027-01-15",
+    examDate: "2027-01-28",
+    fee: "₹1,200 (General) / ₹1,000 (Reserved)",
+  },
+  "cmat-2027": {
+    regStart: "2026-11-15",
+    regEnd: "2026-12-25",
+    examDate: "2027-02-11",
+    fee: "₹2,500 (Gen Male) / ₹1,250 (Female/Reserved)",
+  },
+  "srcc-gbo": {
+    regStart: "2026-12-10",
+    regEnd: "2027-01-31",
+    examDate: "2027-02-27",
+    fee: "₹2,500 (General) / ₹1,500 (Reserved)",
+  },
+  "feb-mat": {
+    regStart: "2026-12-15",
+    regEnd: "2027-02-25",
+    examDate: "2027-03-07",
+    fee: "₹2,100 (Single Mode)",
+  },
+  "cuet-pg": {
+    regStart: "2026-12-26",
+    regEnd: "2027-01-25",
+    examDate: "2027-03-02",
+    fee: "₹1,400 (General, up to 2 papers)",
+  },
+};
+
 export default function ExamDatesPage() {
   const [tab, setTab] = useState<DateTab>("Management");
   const [search, setSearch] = useState("");
@@ -107,17 +140,18 @@ export default function ExamDatesPage() {
             lastVerified: "2026-12-31",
           };
         }
+        const official = OFFICIAL_2027_DATES[ex.slug];
         return {
           slug: ex.slug,
           name: ex.name,
           tab: mapTab(ex.slug, ex.category),
           conductingBody: CONDUCTING_BODIES[ex.slug] || "Official Body",
-          regStart: null,
-          regEnd: null,
-          examDate: null,
-          fee: "To be announced",
+          regStart: official?.regStart ?? null,
+          regEnd: official?.regEnd ?? null,
+          examDate: official?.examDate ?? null,
+          fee: official?.fee ?? "To be announced",
           officialUrl: ex.officialSourceUrl,
-          lastVerified: ex.patternLastVerifiedAt,
+          lastVerified: official ? "2026-12-31" : ex.patternLastVerifiedAt,
         };
       }),
     []
@@ -141,7 +175,7 @@ export default function ExamDatesPage() {
       });
   }, [rows, tab, search]);
 
-  const tabs: DateTab[] = ["Management", "Undergraduate", "Medical", "Other Postgraduate"];
+  const tabs: DateTab[] = ["Management"];
 
   return (
     <>

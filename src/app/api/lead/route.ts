@@ -73,6 +73,7 @@ export async function POST(req: NextRequest) {
           dob: "2000-01-01",
           is_minor: false,
           counselling_consent: true,
+          utm_source: targetExam || null,
           consent_text: "Submitted via mock test lead gate",
           consent_version: "v1.0",
           consent_timestamp: now,
