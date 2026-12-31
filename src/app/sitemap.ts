@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://preppulse.in';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://testpicker.online';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
@@ -13,9 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/calculators/cuet-pg-score-calculator',
     '/blogs',
     '/contact',
+    '/about',
     '/privacy',
     '/terms',
-    '/refund-policy',
+    '/disclaimer',
+    '/cookie-policy',
   ];
 
   const now = new Date();
