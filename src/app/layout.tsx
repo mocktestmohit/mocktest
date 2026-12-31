@@ -19,6 +19,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://preppulse.example"
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  verification: {
+    google: "YvdVvTbXJClGWGTf5WqRLMcPkvZnCXtdI2fHuhzeI7Y",
+  },
   title: {
     default: `${BRAND_NAME} — Free Management Mock Tests (CMAT 2027, Feb MAT, MAH MBA CET, CUET PG, SRCC GBO)`,
     template: `%s | ${BRAND_NAME}`,
