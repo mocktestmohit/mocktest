@@ -7,41 +7,100 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
   return (
     <>
       <FloatingWhatsApp defaultExam={defaultExam} />
-      <footer className="border-t border-[#E2E8F0] bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="border-t border-[#E8EAF2] bg-[#F5F7FF]">
+        <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {/* Brand & Contact */}
             <div>
-              <p className="text-base font-bold text-[#0F172A]">{BRAND_NAME}</p>
-              <p className="mt-1 text-sm text-[#475569]">
-                Mock test preparation for Management, Undergraduate, and Medical entrance exams.
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#4F46E5] text-sm font-bold text-white">
+                  {BRAND_NAME.charAt(0)}
+                </span>
+                <p className="font-heading text-lg font-bold text-[#0B1020]">
+                  {BRAND_NAME}
+                </p>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                Mock test preparation for Management, Undergraduate, and Medical
+                entrance exams.
               </p>
               <a
                 href="tel:+919560020771"
-                className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:underline"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl border border-[#E8EAF2] bg-white px-3.5 py-2 text-sm font-semibold text-[#4F46E5] shadow-sm hover:border-[#4F46E5]"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4" strokeWidth={1.75} />
                 9560020771
               </a>
             </div>
-            <div className="flex flex-wrap gap-5 text-sm font-medium text-[#475569]">
-              <Link href="/" className="hover:text-[#0F172A]">Home</Link>
-              <Link href="/mock-tests" className="hover:text-[#0F172A]">Mock Tests</Link>
-              <Link href="/exam-dates" className="hover:text-[#0F172A]">Exam Dates</Link>
-              <Link href="/blogs" className="hover:text-[#0F172A]">Blogs</Link>
-              <Link href="/contact" className="hover:text-[#0F172A]">Contact Us</Link>
-              <Link href="/privacy" className="hover:text-[#0F172A]">Privacy Policy</Link>
-              <Link href="/terms" className="hover:text-[#0F172A]">Terms</Link>
+
+            {/* Platform Links */}
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B1020]">
+                Platform
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm font-medium text-[#475569]">
+                <li>
+                  <Link href="/" className="hover:text-[#4F46E5]">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/mock-tests" className="hover:text-[#4F46E5]">
+                    Mock Tests
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/exam-dates" className="hover:text-[#4F46E5]">
+                    Exam Dates
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blogs" className="hover:text-[#4F46E5]">
+                    Blogs
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="hover:text-[#4F46E5]">
+                    Contact Us
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Legal */}
+            <div>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B1020]">
+                Legal &amp; Support
+              </h3>
+              <ul className="mt-3 space-y-2 text-sm font-medium text-[#475569]">
+                <li>
+                  <Link href="/privacy" className="hover:text-[#4F46E5]">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="hover:text-[#4F46E5]">
+                    Terms of Use
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/dashboard" className="hover:text-[#4F46E5]">
+                    Student Dashboard
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div className="mt-8 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs leading-relaxed text-[#475569]">
-            <strong className="font-semibold text-[#0F172A]">Disclaimer:</strong>{" "}
+          <div className="mt-10 rounded-2xl border border-[#E8EAF2] bg-white p-4 text-xs leading-relaxed text-[#475569]">
+            <strong className="font-semibold text-[#0B1020]">Disclaimer:</strong>{" "}
             {DISCLAIMER_TEXT}
           </div>
 
-          <p className="mt-6 text-xs text-[#64748B]">
-            © 2026 {BRAND_NAME}. All rights reserved.
-          </p>
+          <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-[#E8EAF2] pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center">
+            <p>© 2026 {BRAND_NAME}. All rights reserved.</p>
+            <p>Built for Indian entrance exam aspirants.</p>
+          </div>
         </div>
       </footer>
     </>
