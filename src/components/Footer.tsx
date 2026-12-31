@@ -85,7 +85,22 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
                 </li>
                 <li>
                   <Link href="/terms" className="hover:text-[#4F46E5]">
-                    Terms of Use
+                    Terms and Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/disclaimer" className="hover:text-[#4F46E5]">
+                    Disclaimer
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/cookie-policy" className="hover:text-[#4F46E5]">
+                    Cookie Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about" className="hover:text-[#4F46E5]">
+                    About Us
                   </Link>
                 </li>
               </ul>
