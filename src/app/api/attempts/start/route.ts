@@ -2,14 +2,46 @@ import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { attemptsStore, TestAttemptRecord } from "@/lib/attempts-store";
 import { getSanitizedQuestions } from "@/lib/sample-questions";
+import { getStudentSession } from "@/lib/student-auth";
+import { getSeriesAccessForStudent } from "@/lib/series-access";
 
 export async function POST(req: NextRequest) {
   try {
-    const { mockSlug, sessionToken } = await req.json();
-    const leadId =
-      req.cookies.get("pp_lead_id")?.value ||
-      req.cookies.get("pp_verified_mobile")?.value ||
-      "guest_demo";
+    const session = await getStudentSession();
+    if (!session) {
+      return NextResponse.json(
+        { error: "Please log in to start this mock test.", code: "AUTH_REQUIRED" },
+        { status: 401 }
+      );
+    }
+
+    const { mockSlug, sessionToken, seriesId, isPractice = false } = await req.json();
+    const leadId = session.profile.lead_id || session.userId;
+
+    if (seriesId) {
+      const access = await getSeriesAccessForStudent(session.userId, seriesId);
+      if (!access || !access.isEnrolled) {
+        return NextResponse.json(
+          { error: "You are not enrolled in this test series.", code: "NOT_ENROLLED" },
+          { status: 403 }
+        );
+      }
+      const mockState = access.mocks.find((m) => m.slug === mockSlug);
+      if (mockState) {
+        if (isPractice && !mockState.canPractice) {
+          return NextResponse.json(
+            { error: "Complete this mock first before starting a practice retake.", code: "LOCKED" },
+            { status: 403 }
+          );
+        }
+        if (!isPractice && mockState.status !== "AVAILABLE" && mockState.status !== "IN_PROGRESS") {
+          return NextResponse.json(
+            { error: mockState.lockedReason || "This mock test is locked.", code: "LOCKED" },
+            { status: 403 }
+          );
+        }
+      }
+    }
 
     const examSlug = String(mockSlug || "cat-free-mock-1").replace(
       /-free-mock-\d+$/,
