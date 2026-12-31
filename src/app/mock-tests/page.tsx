@@ -85,12 +85,13 @@ export default function MockTestsPage() {
     const q = search.trim().toLowerCase();
     return MANAGEMENT_EXAM_CARDS.map((card) => {
       const exam =
+        EXAMS.find((e) => e.slug === card.key || e.slug === card.matchSlug) ||
         EXAMS.find(
           (e) =>
-            e.slug === card.matchSlug ||
             e.slug.includes(card.key) ||
             e.name.toLowerCase().includes(card.key.replace('-', ' '))
-        ) || EXAMS[0];
+        ) ||
+        EXAMS[0];
       return {
         ...card,
         exam,
