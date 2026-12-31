@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
           serverEndAt: existing.serverEndAt,
           status: existing.status,
           responses: existing.responses,
-          questions: getSanitizedQuestions(),
+          questions: getSanitizedQuestions(mockSlug),
         });
       }
     }

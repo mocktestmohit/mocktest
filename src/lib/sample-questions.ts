@@ -115,8 +115,53 @@ export const SAMPLE_QUESTIONS: SampleQuestion[] = [
   },
 ];
 
-export function getSanitizedQuestions(): SanitizedQuestion[] {
-  return SAMPLE_QUESTIONS.map(
+import { MAT_MOCK_1_QUESTIONS } from "./mat-mock-1-questions";
+import { MAT_MOCK_2_QUESTIONS } from "./mat-mock-2-questions";
+import { MAT_MOCK_3_QUESTIONS } from "./mat-mock-3-questions";
+import { MAT_MOCK_4_QUESTIONS } from "./mat-mock-4-questions";
+import { MAT_MOCK_5_QUESTIONS } from "./mat-mock-5-questions";
+import { MAT_MOCK_6_QUESTIONS } from "./mat-mock-6-questions";
+import { MAT_MOCK_7_QUESTIONS } from "./mat-mock-7-questions";
+import { MAT_MOCK_8_QUESTIONS } from "./mat-mock-8-questions";
+import { MAT_MOCK_9_QUESTIONS } from "./mat-mock-9-questions";
+import { MAT_MOCK_10_QUESTIONS } from "./mat-mock-10-questions";
+
+export function getQuestionsForMock(mockSlug?: string): SampleQuestion[] {
+  if (mockSlug === "mat-mock-1" || mockSlug === "feb-mat-free-mock-1") {
+    return MAT_MOCK_1_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-2" || mockSlug === "feb-mat-free-mock-2") {
+    return MAT_MOCK_2_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-3" || mockSlug === "feb-mat-free-mock-3") {
+    return MAT_MOCK_3_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-4" || mockSlug === "feb-mat-free-mock-4") {
+    return MAT_MOCK_4_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-5" || mockSlug === "feb-mat-free-mock-5") {
+    return MAT_MOCK_5_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-6" || mockSlug === "feb-mat-free-mock-6") {
+    return MAT_MOCK_6_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-7" || mockSlug === "feb-mat-free-mock-7") {
+    return MAT_MOCK_7_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-8" || mockSlug === "feb-mat-free-mock-8") {
+    return MAT_MOCK_8_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-9" || mockSlug === "feb-mat-free-mock-9") {
+    return MAT_MOCK_9_QUESTIONS;
+  }
+  if (mockSlug === "mat-mock-10" || mockSlug === "feb-mat-free-mock-10") {
+    return MAT_MOCK_10_QUESTIONS;
+  }
+  return SAMPLE_QUESTIONS;
+}
+
+export function getSanitizedQuestions(mockSlug?: string): SanitizedQuestion[] {
+  return getQuestionsForMock(mockSlug).map(
     ({ correctAnswer: _c, explanation: _e, ...rest }) => rest
   );
 }
