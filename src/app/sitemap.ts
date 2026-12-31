@@ -1,26 +1,28 @@
-import type { MetadataRoute } from "next";
-import { EXAMS } from "@/lib/exams-data";
+import type { MetadataRoute } from 'next';
+
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://preppulse.in';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://preppulse.example";
-  const now = new Date();
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${base}`, lastModified: now, changeFrequency: "daily", priority: 1.0 },
-    { url: `${base}/mock-tests`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: `${base}/exam-dates`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${base}/blogs`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${base}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  const routes = [
+    '',
+    '/mock-tests',
+    '/exam-dates',
+    '/calculators',
+    '/calculators/cmat-score-calculator',
+    '/calculators/xat-score-calculator',
+    '/calculators/cuet-pg-score-calculator',
+    '/blogs',
+    '/contact',
+    '/privacy',
+    '/terms',
+    '/refund-policy',
   ];
 
-  const examRoutes: MetadataRoute.Sitemap = EXAMS.map((ex) => ({
-    url: `${base}/exams/${ex.slug}`,
+  const now = new Date();
+  return routes.map((route) => ({
+    url: `${BASE_URL}${route}`,
     lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.9,
+    changeFrequency: route === '' || route === '/exam-dates' ? 'daily' : 'weekly',
+    priority: route === '' ? 1.0 : route.startsWith('/calculators') || route === '/mock-tests' ? 0.9 : 0.7,
   }));
-
-  return [...staticRoutes, ...examRoutes];
 }

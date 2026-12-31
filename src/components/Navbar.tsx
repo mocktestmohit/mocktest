@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/mock-tests", label: "Mock Tests" },
   { href: "/exam-dates", label: "Exam Dates" },
+  { href: "/calculators", label: "Calculators" },
   { href: "/blogs", label: "Blogs" },
   { href: "/contact", label: "Contact Us" },
 ];

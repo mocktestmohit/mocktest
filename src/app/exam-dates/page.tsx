@@ -98,6 +98,18 @@ const OFFICIAL_2027_DATES: Record<
     examDate: "2027-02-11",
     fee: "₹2,500 (Gen Male) / ₹1,250 (Female/Reserved)",
   },
+  cmat: {
+    regStart: "2026-11-15",
+    regEnd: "2026-12-25",
+    examDate: "2027-02-11",
+    fee: "₹2,500 (Gen Male) / ₹1,250 (Female/Reserved)",
+  },
+  mat: {
+    regStart: "2026-12-15",
+    regEnd: "2027-02-25",
+    examDate: "2027-03-07",
+    fee: "₹2,100 (Single Mode)",
+  },
   "srcc-gbo": {
     regStart: "2026-12-10",
     regEnd: "2027-01-31",
