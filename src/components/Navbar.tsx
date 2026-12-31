@@ -43,7 +43,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/mock-tests" className="btn-primary text-sm">
+          <Link href="/mock-tests" className="btn-primary whitespace-nowrap text-xs sm:text-sm">
             Start Free Mock
           </Link>
           <button

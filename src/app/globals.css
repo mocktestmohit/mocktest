@@ -1,73 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
-  --surface: #f8fafc;
+  --bg-page: #ffffff;
+  --bg-alt: #f8f9fc;
+  --text-heading: #0b1020;
+  --text-body: #475569;
+  --border-subtle: #e8eaf2;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-tint: #eef2ff;
+  --accent-end: #7c3aed;
+  --success: #15803d;
+  --warning: #b45309;
+  --error: #b91c1c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
 }
 
 html,
 body {
   background-color: #ffffff;
-  color: #0f172a;
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #475569;
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Minimum 44px touch target for accessibility */
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0b1020;
+  line-height: 1.2;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons: 12px radius, min 44px touch area */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0.625rem 1.25rem;
-  border-radius: 0.75rem;
-  background-color: #4f46e5;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 12px;
+  background-image: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
   color: #ffffff;
   font-weight: 600;
   font-size: 0.9375rem;
-  transition: background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
 .btn-primary:hover {
-  background-color: #4338ca;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+  filter: brightness(1.03);
 }
 
 .btn-primary:active {
   transform: translateY(0);
 }
 
+.btn-primary:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
 .btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0.625rem 1.25rem;
-  border-radius: 0.75rem;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 12px;
   background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
+  color: #0b1020;
+  border: 1px solid #e8eaf2;
   font-weight: 600;
   font-size: 0.9375rem;
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
 .btn-secondary:hover {
-  background-color: #f8fafc;
+  background-color: #f8f9fc;
   border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
