@@ -94,8 +94,8 @@ export function LeadFormClient() {
   async function handleSubmitNewLead(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!mobileVerified) {
-      setError("Please verify your mobile number with OTP first.");
+    if (!/^[6-9]\d{9}$/.test(mobile.trim())) {
+      setError("Please enter a valid 10-digit mobile number.");
       return;
     }
     if (isMinor && !parentConsent) {
@@ -137,37 +137,6 @@ export function LeadFormClient() {
 
   return (
     <div className="mx-auto max-w-lg rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8">
-      <div className="flex rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-1">
-        <button
-          type="button"
-          onClick={() => {
-            setMode("new");
-            setError(null);
-          }}
-          className={`min-h-[44px] flex-1 rounded-lg text-sm font-semibold transition ${
-            mode === "new"
-              ? "bg-white text-[#0F172A] shadow-sm"
-              : "text-[#475569]"
-          }`}
-        >
-          New Student
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setMode("returning");
-            setError(null);
-          }}
-          className={`min-h-[44px] flex-1 rounded-lg text-sm font-semibold transition ${
-            mode === "returning"
-              ? "bg-white text-[#0F172A] shadow-sm"
-              : "text-[#475569]"
-          }`}
-        >
-          Returning Student (OTP)
-        </button>
-      </div>
-
       {error && (
         <div
           role="alert"
@@ -177,69 +146,21 @@ export function LeadFormClient() {
         </div>
       )}
 
-      {/* Mobile + OTP block */}
-      <div className="mt-6 space-y-3">
+      <div className="mt-6 space-y-2">
         <label className="block text-sm font-semibold text-[#0F172A]">
           Mobile Number (10 digits)
         </label>
-        <div className="flex gap-2">
-          <input
-            type="tel"
-            value={mobile}
-            onChange={(e) => setMobile(e.target.value)}
-            disabled={mobileVerified}
-            placeholder="9876543210"
-            className="h-11 flex-1 rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#4F46E5] focus:outline-none disabled:bg-[#F8FAFC]"
-          />
-          {!mobileVerified && (
-            <button
-              type="button"
-              onClick={handleSendOtp}
-              disabled={loading}
-              className="btn-secondary shrink-0 text-sm"
-            >
-              {otpSent ? "Resend OTP" : "Send OTP"}
-            </button>
-          )}
-        </div>
-
-        {otpSent && !mobileVerified && (
-          <div className="space-y-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3">
-            {devOtpHint && (
-              <p className="text-xs font-medium text-[#4F46E5]">
-                Dev Mode OTP: <span className="font-mono font-bold">{devOtpHint}</span>
-              </p>
-            )}
-            <div className="flex gap-2">
-              <input
-                type="text"
-                inputMode="numeric"
-                value={otp}
-                onChange={(e) => setOtp(e.target.value)}
-                placeholder="Enter 6-digit OTP"
-                className="h-11 flex-1 rounded-xl border border-[#E2E8F0] bg-white px-3.5 text-sm text-[#0F172A] focus:border-[#4F46E5] focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={handleVerifyOtp}
-                disabled={loading}
-                className="btn-primary shrink-0 text-sm"
-              >
-                Verify OTP
-              </button>
-            </div>
-          </div>
-        )}
-
-        {mobileVerified && (
-          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-            <CheckCircle2 className="h-4 w-4" />
-            Mobile number verified
-          </p>
-        )}
+        <input
+          type="tel"
+          required
+          value={mobile}
+          onChange={(e) => setMobile(e.target.value)}
+          placeholder="9876543210"
+          className="h-11 w-full rounded-xl border border-[#E2E8F0] px-3.5 text-sm text-[#0F172A] focus:border-[#4F46E5] focus:outline-none"
+        />
       </div>
 
-      {mode === "new" && (
+      {true && (
         <form onSubmit={handleSubmitNewLead} className="mt-5 space-y-4">
           <div>
             <label className="block text-sm font-semibold text-[#0F172A]">
