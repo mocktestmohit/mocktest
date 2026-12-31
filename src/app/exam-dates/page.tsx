@@ -92,18 +92,34 @@ export default function ExamDatesPage() {
 
   const rows: ExamDateRow[] = useMemo(
     () =>
-      EXAMS.map((ex) => ({
-        slug: ex.slug,
-        name: ex.name,
-        tab: mapTab(ex.slug, ex.category),
-        conductingBody: CONDUCTING_BODIES[ex.slug] || "Official Body",
-        regStart: null,
-        regEnd: null,
-        examDate: null,
-        fee: "To be announced",
-        officialUrl: ex.officialSourceUrl,
-        lastVerified: ex.patternLastVerifiedAt,
-      })),
+      EXAMS.map((ex) => {
+        if (ex.slug === "jee-main") {
+          return {
+            slug: ex.slug,
+            name: ex.name,
+            tab: mapTab(ex.slug, ex.category),
+            conductingBody: CONDUCTING_BODIES[ex.slug] || "Official Body",
+            regStart: "2026-10-24",
+            regEnd: "2026-11-22",
+            examDate: "2027-01-20",
+            fee: "To be announced",
+            officialUrl: ex.officialSourceUrl,
+            lastVerified: "2026-12-31",
+          };
+        }
+        return {
+          slug: ex.slug,
+          name: ex.name,
+          tab: mapTab(ex.slug, ex.category),
+          conductingBody: CONDUCTING_BODIES[ex.slug] || "Official Body",
+          regStart: null,
+          regEnd: null,
+          examDate: null,
+          fee: "To be announced",
+          officialUrl: ex.officialSourceUrl,
+          lastVerified: ex.patternLastVerifiedAt,
+        };
+      }),
     []
   );
 
