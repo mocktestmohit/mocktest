@@ -1,6 +1,6 @@
-# PrepPulse — Free Management Mock Tests & Score Calculators
+# TestPicker — Free Management Mock Tests & Score Calculators
 
-> PrepPulse provides free, exam-pattern-accurate management mock tests, official 2027 exam schedules, and instant score & percentile calculators for Indian MBA/PGDM aspirants.
+> TestPicker provides free, exam-pattern-accurate management mock tests, official 2027 exam schedules, and instant score & percentile calculators for Indian MBA/PGDM aspirants.
 
 ## Key Sections
 - **Mock Tests** (/mock-tests): 10 free full-length mock tests each for MAT, CMAT, CUET PG, SRCC GBO, and MAH MBA CET following official marking schemes.

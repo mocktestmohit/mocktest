@@ -30,18 +30,6 @@ export async function POST(req: NextRequest) {
     }
 
     if (existing) {
-      // Single active session enforcement
-      if (sessionToken && existing.activeSessionToken !== sessionToken) {
-        return NextResponse.json(
-          {
-            error:
-              "Another active session is already running for this test. Only one device or tab is allowed.",
-            code: "MULTI_SESSION",
-          },
-          { status: 409 }
-        );
-      }
-
       if (Date.now() >= existing.serverEndAt) {
         existing.status = "EXPIRED";
       } else {

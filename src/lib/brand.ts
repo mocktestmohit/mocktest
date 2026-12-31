@@ -1,5 +1,5 @@
 export const BRAND_NAME =
-  process.env.NEXT_PUBLIC_BRAND_NAME || "PrepPulse";
+  process.env.NEXT_PUBLIC_BRAND_NAME || "TestPicker";
 
 export const BRAND_TAGLINE =
   "Realistic computer-based mock tests for Indian entrance exams.";
