@@ -38,7 +38,7 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B1020]">
                 Platform
               </h3>
-              <ul className="mt-3 space-y-2 text-sm font-medium text-[#475569]">
+              <ul className="mt-3 space-y-2 text-sm font-bold text-[#0B1020]">
                 <li>
                   <Link href="/" className="hover:text-[#4F46E5]">
                     Home
@@ -52,6 +52,11 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
                 <li>
                   <Link href="/exam-dates" className="hover:text-[#4F46E5]">
                     Exam Dates
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/calculators" className="hover:text-[#4F46E5]">
+                    Calculators
                   </Link>
                 </li>
                 <li>
@@ -72,7 +77,7 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#0B1020]">
                 Legal &amp; Support
               </h3>
-              <ul className="mt-3 space-y-2 text-sm font-medium text-[#475569]">
+              <ul className="mt-3 space-y-2 text-sm font-bold text-[#0B1020]">
                 <li>
                   <Link href="/privacy" className="hover:text-[#4F46E5]">
                     Privacy Policy
@@ -81,11 +86,6 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
                 <li>
                   <Link href="/terms" className="hover:text-[#4F46E5]">
                     Terms of Use
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/dashboard" className="hover:text-[#4F46E5]">
-                    Student Dashboard
                   </Link>
                 </li>
               </ul>
