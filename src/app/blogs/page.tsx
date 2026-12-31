@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { BRAND_NAME } from "@/lib/brand";
+
+export const metadata: Metadata = {
+  title: `MBA & Management Exam Preparation Blogs`,
+  description: `Read preparation strategies, syllabus breakdowns, and exam tips for CMAT, MAT, MAH MBA CET, CUET PG, and SRCC GBO on ${BRAND_NAME}.`,
+  alternates: {
+    canonical: "/blogs",
+  },
+};
 
 export default function BlogsPage() {
   return (

@@ -15,7 +15,7 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://preppulse.example";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://testpicker.online";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,9 +37,6 @@ export const metadata: Metadata = {
     "MBA entrance mock test India",
     "computer based mock test",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_IN",

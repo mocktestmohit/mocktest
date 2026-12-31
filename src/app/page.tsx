@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock, Grid, BarChart3, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ExamSearch } from "@/components/ExamSearch";
 import { BRAND_NAME } from "@/lib/brand";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const MANAGEMENT_EXAMS = [
   { name: "CMAT 2027", slug: "cmat" },

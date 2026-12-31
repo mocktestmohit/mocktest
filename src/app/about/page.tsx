@@ -1,6 +1,15 @@
+import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { BRAND_NAME } from '@/lib/brand';
+
+export const metadata: Metadata = {
+  title: `About ${BRAND_NAME}`,
+  description: `Learn about ${BRAND_NAME}, our free computer-based management mock tests, and our mission to help MBA aspirants.`,
+  alternates: {
+    canonical: '/about',
+  },
+};
 
 export default function AboutPage() {
   return (

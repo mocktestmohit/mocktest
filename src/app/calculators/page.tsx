@@ -1,7 +1,17 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Calculator, ArrowRight } from 'lucide-react';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { BRAND_NAME } from '@/lib/brand';
+
+export const metadata: Metadata = {
+  title: `Score & Percentile Calculators — CMAT, XAT, CUET PG`,
+  description: `Use free score and percentile calculators for CMAT, XAT, and CUET PG to estimate your exam performance on ${BRAND_NAME}.`,
+  alternates: {
+    canonical: '/calculators',
+  },
+};
 
 const CALCULATORS = [
   {
