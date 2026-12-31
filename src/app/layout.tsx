@@ -15,9 +15,52 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://preppulse.example";
+
 export const metadata: Metadata = {
-  title: `${BRAND_NAME} — Free Mock Tests for Indian Entrance Exams`,
-  description: BRAND_TAGLINE,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${BRAND_NAME} — Free Management Mock Tests (CMAT 2027, Feb MAT, MAH MBA CET, CUET PG, SRCC GBO)`,
+    template: `%s | ${BRAND_NAME}`,
+  },
+  description: `${BRAND_TAGLINE} Practice free computer-based mock tests for CMAT 2027, Feb MAT, MAH MBA CET, CUET PG, and SRCC GBO with instant scorecards.`,
+  keywords: [
+    "CMAT 2027 mock test",
+    "Feb MAT mock test",
+    "MAH MBA CET mock test",
+    "CUET PG mock test",
+    "SRCC GBO mock test",
+    "free management mock test",
+    "MBA entrance mock test India",
+    "computer based mock test",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: SITE_URL,
+    siteName: BRAND_NAME,
+    title: `${BRAND_NAME} — Free Management Mock Tests`,
+    description: BRAND_TAGLINE,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BRAND_NAME} — Free Management Mock Tests`,
+    description: BRAND_TAGLINE,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -31,6 +74,23 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-white text-[#0B1020] flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: BRAND_NAME,
+              url: SITE_URL,
+              description: BRAND_TAGLINE,
+              potentialAction: {
+                "@type": "SearchAction",
+                target: `${SITE_URL}/mock-tests?q={search_term_string}`,
+                "query-input": "required name=search_term_string",
+              },
+            }),
+          }}
+        />
         {children}
       </body>
     </html>

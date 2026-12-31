@@ -6,36 +6,11 @@ import { ExamSearch } from "@/components/ExamSearch";
 import { BRAND_NAME } from "@/lib/brand";
 
 const MANAGEMENT_EXAMS = [
-  { name: "CAT", slug: "cat" },
-  { name: "NMAT", slug: "nmat" },
-  { name: "SNAP", slug: "snap" },
-  { name: "CMAT", slug: "cmat" },
-  { name: "MAT", slug: "mat" },
-  { name: "ATMA", slug: "atma" },
-  { name: "SRCC GBO", slug: "srcc-gbo" },
+  { name: "CMAT 2027", slug: "cmat" },
+  { name: "Feb MAT", slug: "mat" },
   { name: "MAH MBA CET", slug: "mah-mba-cet" },
-];
-
-const UG_EXAMS = [
-  { name: "CUET UG", slug: "cuet-ug" },
-  { name: "MAH CET UG", slug: "mah-cet-ug" },
-  { name: "IPU CET", slug: "ipu-cet" },
-  { name: "JEE Main", slug: "jee-main" },
-  { name: "JEE Advanced", slug: "jee-advanced" },
-  { name: "BITSAT", slug: "bitsat" },
-  { name: "SRMJEEE", slug: "srmjeee" },
-  { name: "VITEEE", slug: "viteee" },
-  { name: "CLAT UG", slug: "clat-ug" },
-];
-
-const MEDICAL_EXAMS = [
-  { name: "NEET UG", slug: "neet-ug" },
-  { name: "NEET PG", slug: "neet-pg" },
-];
-
-const OTHER_PG_EXAMS = [
   { name: "CUET PG", slug: "cuet-pg" },
-  { name: "CLAT PG", slug: "clat-pg" },
+  { name: "SRCC GBO", slug: "srcc-gbo" },
 ];
 
 const FAQS = [
@@ -67,14 +42,14 @@ export default function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-2">
             <div>
               <span className="inline-flex items-center rounded-full border border-[#E2E8F0] bg-[#EEF2FF] px-3.5 py-1 text-xs font-semibold text-[#4F46E5]">
-                Management · Undergraduate · Medical
+                Management Entrance Mock Tests · Phase 1
               </span>
               <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
                 Practise Like It&apos;s Exam Day
               </h1>
               <p className="mt-4 text-base text-[#475569] sm:text-lg">
-                Free computer-based mock tests for CAT, CUET, JEE, NEET, CLAT,
-                and 15+ Indian entrance exams—with instant scorecards.
+                Free computer-based mock tests for CMAT 2027, Feb MAT, MAH MBA CET,
+                CUET PG, and SRCC GBO—with instant scorecards.
               </p>
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -149,14 +124,14 @@ export default function HomePage() {
               Select an exam to view its pattern, rules, and free mock tests.
             </p>
 
-            <div className="mt-8 grid gap-6 lg:grid-cols-3">
+            <div className="mt-8">
               {/* Management */}
               <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
                   <BarChart3 className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-xl font-bold text-[#0F172A]">Management</h3>
-                <p className="mt-1 text-xs text-[#475569]">MBA &amp; PGDM entrance tests</p>
+                <p className="mt-1 text-xs text-[#475569]">MBA &amp; PGDM entrance tests (Phase 1)</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {MANAGEMENT_EXAMS.map((ex) => (
                     <Link
@@ -168,65 +143,6 @@ export default function HomePage() {
                     </Link>
                   ))}
                 </div>
-              </div>
-
-              {/* Undergraduate */}
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
-                  <Grid className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-xl font-bold text-[#0F172A]">Undergraduate</h3>
-                <p className="mt-1 text-xs text-[#475569]">Engineering, Law, BBA &amp; Central Universities</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {UG_EXAMS.map((ex) => (
-                    <Link
-                      key={ex.slug}
-                      href={`/exams/${ex.slug}`}
-                      className="inline-flex min-h-[36px] items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:border-[#4F46E5] hover:bg-[#EEF2FF] hover:text-[#4F46E5]"
-                    >
-                      {ex.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Medical */}
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
-                  <CheckCircle2 className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-xl font-bold text-[#0F172A]">Medical</h3>
-                <p className="mt-1 text-xs text-[#475569]">MBBS, BDS &amp; PG Medical</p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {MEDICAL_EXAMS.map((ex) => (
-                    <Link
-                      key={ex.slug}
-                      href={`/exams/${ex.slug}`}
-                      className="inline-flex min-h-[36px] items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:border-[#4F46E5] hover:bg-[#EEF2FF] hover:text-[#4F46E5]"
-                    >
-                      {ex.name}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Small Other Postgraduate group */}
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E2E8F0] bg-white px-6 py-4">
-              <div>
-                <h3 className="text-sm font-bold text-[#0F172A]">Other Postgraduate</h3>
-                <p className="text-xs text-[#475569]">CUET PG and CLAT PG</p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {OTHER_PG_EXAMS.map((ex) => (
-                  <Link
-                    key={ex.slug}
-                    href={`/exams/${ex.slug}`}
-                    className="inline-flex min-h-[36px] items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:border-[#4F46E5] hover:bg-[#EEF2FF] hover:text-[#4F46E5]"
-                  >
-                    {ex.name}
-                  </Link>
-                ))}
               </div>
             </div>
           </div>

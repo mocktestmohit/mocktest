@@ -1,112 +1,139 @@
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { getLeadsStore } from "@/app/api/lead/route";
-import { attemptsStore } from "@/lib/attempts-store";
-import { EXAMS } from "@/lib/exams-data";
+import Link from 'next/link';
+import { Plus, FileText, Users, Shield, LogOut } from 'lucide-react';
+import { requireAdmin } from '@/lib/admin-auth';
+import { getSupabaseServiceClient } from '@/lib/supabase/server';
 
-export default function AdminPage() {
-  const leads = Array.from(getLeadsStore().values());
-  const attempts = Array.from(attemptsStore.values());
-  const completed = attempts.filter((a) => a.status === "SUBMITTED").length;
-  const cancelled = attempts.filter((a) => a.status === "CANCELLED").length;
+export const dynamic = 'force-dynamic';
+
+export default async function AdminDashboardPage() {
+  const session = await requireAdmin(['SUPER_ADMIN', 'CONTENT_EDITOR']);
+  const service = getSupabaseServiceClient();
+
+  const { data: mockTests } = await service
+    .from('mock_tests')
+    .select('id, title, slug, is_published, is_free, created_at, exams(name)')
+    .order('created_at', { ascending: false })
+    .limit(25);
 
   return (
-    <>
-      <Navbar />
-      <main className="flex-1 bg-[#F8FAFC] px-4 py-10 sm:px-6">
-        <div className="mx-auto max-w-6xl space-y-8">
-          <div>
-            <h1 className="text-2xl font-bold text-[#0F172A]">
-              Admin Panel &amp; Lead Dashboard
-            </h1>
-            <p className="mt-1 text-sm text-[#475569]">
-              Manage leads, exam templates, question bank, and funnel analytics.
-            </p>
+    <div className="min-h-screen bg-slate-50">
+      <header className="bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Shield className="w-5 h-5 text-indigo-600" />
+            <span className="font-semibold text-slate-900">Admin Panel</span>
+            <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">
+              {session.admin.role}
+            </span>
           </div>
 
-          {/* Funnel Analytics */}
-          <section className="grid gap-4 sm:grid-cols-4">
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-              <p className="text-xs text-[#475569]">OTP Verified Leads</p>
-              <p className="mt-1 text-2xl font-bold text-[#0F172A]">
-                {leads.length}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-              <p className="text-xs text-[#475569]">Tests Started</p>
-              <p className="mt-1 text-2xl font-bold text-[#0F172A]">
-                {attempts.length}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-              <p className="text-xs text-[#475569]">Completed</p>
-              <p className="mt-1 text-2xl font-bold text-emerald-700">
-                {completed}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
-              <p className="text-xs text-[#475569]">Cancelled (Anti-Cheat)</p>
-              <p className="mt-1 text-2xl font-bold text-red-600">
-                {cancelled}
-              </p>
-            </div>
-          </section>
-
-          {/* Leads Table */}
-          <section className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
-            <h2 className="text-lg font-bold text-[#0F172A]">Captured Leads</h2>
-            {leads.length === 0 ? (
-              <p className="mt-3 text-sm text-[#475569]">
-                No leads captured yet in this session.
-              </p>
-            ) : (
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-[#E2E8F0] text-xs uppercase text-[#475569]">
-                      <th className="py-3 pr-4">Name</th>
-                      <th className="py-3 px-4">Mobile</th>
-                      <th className="py-3 px-4">City</th>
-                      <th className="py-3 px-4">Exam</th>
-                      <th className="py-3 px-4">Consent</th>
-                      <th className="py-3 pl-4">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {leads.map((l) => (
-                      <tr
-                        key={l.id}
-                        className="border-b border-[#E2E8F0] last:border-b-0"
-                      >
-                        <td className="py-3 pr-4 font-semibold">{l.name}</td>
-                        <td className="py-3 px-4">{l.mobile}</td>
-                        <td className="py-3 px-4">{l.city}</td>
-                        <td className="py-3 px-4 uppercase">{l.targetExam}</td>
-                        <td className="py-3 px-4">
-                          {l.counsellingConsent ? "Yes" : "No"}
-                        </td>
-                        <td className="py-3 pl-4 font-semibold">{l.status}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+          <div className="flex items-center gap-4 text-sm">
+            {session.admin.role === 'SUPER_ADMIN' && (
+              <Link
+                href="/admin/leads"
+                className="text-slate-600 hover:text-slate-900 flex items-center gap-1.5"
+              >
+                <Users className="w-4 h-4" />
+                Leads
+              </Link>
             )}
-          </section>
+            <span className="text-slate-500">{session.admin.email}</span>
+            <form action="/api/admin/auth/session" method="DELETE">
+              <Link
+                href="/admin/login"
+                className="text-slate-600 hover:text-red-600 flex items-center gap-1"
+              >
+                <LogOut className="w-4 h-4" />
+                Sign out
+              </Link>
+            </form>
+          </div>
+        </div>
+      </header>
 
-          {/* Exam Templates */}
-          <section className="rounded-2xl border border-[#E2E8F0] bg-white p-6">
-            <h2 className="text-lg font-bold text-[#0F172A]">
-              Exam Templates ({EXAMS.length})
-            </h2>
-            <p className="mt-1 text-xs text-[#475569]">
-              All seeded templates are marked DRAFT until verified against
-              official bulletins.
+      <main className="max-w-7xl mx-auto px-6 py-8">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-2xl font-bold text-slate-900">Mock Tests</h1>
+            <p className="text-sm text-slate-500">
+              Upload a PDF of questions &amp; solutions to create a mock test.
             </p>
-          </section>
+          </div>
+          <Link
+            href="/admin/mock-tests/new"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            Create Mock Test
+          </Link>
+        </div>
+
+        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          {!mockTests || mockTests.length === 0 ? (
+            <div className="p-12 text-center text-slate-500">
+              <FileText className="w-10 h-10 mx-auto mb-3 text-slate-300" />
+              <p className="font-medium text-slate-700">No mock tests yet</p>
+              <p className="text-sm mt-1">
+                Click &ldquo;Create Mock Test&rdquo; to upload your first PDF.
+              </p>
+            </div>
+          ) : (
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-50 border-b border-slate-200 text-slate-600 font-medium">
+                <tr>
+                  <th className="px-6 py-3">Title</th>
+                  <th className="px-6 py-3">Exam</th>
+                  <th className="px-6 py-3">Access</th>
+                  <th className="px-6 py-3">Status</th>
+                  <th className="px-6 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {mockTests.map((mt) => (
+                  <tr key={mt.id} className="hover:bg-slate-50">
+                    <td className="px-6 py-4 font-medium text-slate-900">
+                      {mt.title}
+                    </td>
+                    <td className="px-6 py-4 text-slate-600">
+                      {(mt.exams as { name?: string } | null)?.name ?? '—'}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span
+                        className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                          mt.is_free
+                            ? 'bg-emerald-50 text-emerald-700'
+                            : 'bg-amber-50 text-amber-700'
+                        }`}
+                      >
+                        {mt.is_free ? 'Free' : 'Paid'}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <span
+                        className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                          mt.is_published
+                            ? 'bg-indigo-50 text-indigo-700'
+                            : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        {mt.is_published ? 'Published' : 'Draft'}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <Link
+                        href={`/admin/mock-tests/${mt.id}`}
+                        className="text-indigo-600 hover:text-indigo-800 font-medium"
+                      >
+                        Open Wizard
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </div>
       </main>
-      <Footer />
-    </>
+    </div>
   );
 }

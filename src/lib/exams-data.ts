@@ -47,27 +47,7 @@ export const EXAM_CATEGORIES: {
   {
     slug: "management",
     name: "Management",
-    description: "CAT, NMAT, SNAP, CMAT, MAT, ATMA, SRCC GBO & MAH MBA CET",
-  },
-  {
-    slug: "ug-pg",
-    name: "Undergraduate / Postgraduate",
-    description: "MAH CET UG, IPU CET, CUET UG & CUET PG",
-  },
-  {
-    slug: "engineering",
-    name: "Engineering",
-    description: "JEE Main, JEE Advanced, BITSAT, SRMJEEE & VITEEE",
-  },
-  {
-    slug: "medical",
-    name: "Medical",
-    description: "NEET UG & NEET PG",
-  },
-  {
-    slug: "law",
-    name: "Law",
-    description: "CLAT UG & CLAT PG",
+    description: "CMAT 2027, Feb MAT, MAH MBA CET, CUET PG & SRCC GBO",
   },
 ];
 
@@ -122,60 +102,10 @@ function makeExam(
 }
 
 export const EXAMS: ExamInfo[] = [
-  // Management
-  makeExam(
-    "cat",
-    "CAT",
-    "management",
-    "Management",
-    "Common Admission Test for IIMs and top B-schools.",
-    66,
-    120,
-    "+3 for correct, -1 for MCQ wrong, 0 for TITA",
-    [
-      { name: "VARC", questions: 24, durationMin: 40 },
-      { name: "DILR", questions: 20, durationMin: 40 },
-      { name: "QA", questions: 22, durationMin: 40 },
-    ],
-    "https://iimcat.ac.in",
-    { calculatorEnabled: true, sectionalTimeLock: true }
-  ),
-  makeExam(
-    "nmat",
-    "NMAT",
-    "management",
-    "Management",
-    "NMIMS Management Aptitude Test with sectional timing.",
-    108,
-    120,
-    "+3 for correct, no negative marking",
-    [
-      { name: "Language Skills", questions: 36, durationMin: 28 },
-      { name: "Quantitative Skills", questions: 36, durationMin: 52 },
-      { name: "Logical Reasoning", questions: 36, durationMin: 40 },
-    ],
-    "https://www.mba.com/exams/nmat",
-    { sectionalTimeLock: true }
-  ),
-  makeExam(
-    "snap",
-    "SNAP",
-    "management",
-    "Management",
-    "Symbiosis National Aptitude Test for SIU institutes.",
-    60,
-    60,
-    "+1 for correct, -0.25 for wrong",
-    [
-      { name: "General English", questions: 15, durationMin: null },
-      { name: "Analytical & Logical Reasoning", questions: 25, durationMin: null },
-      { name: "Quantitative, DI & DS", questions: 20, durationMin: null },
-    ],
-    "https://www.snaptest.org"
-  ),
+  // Phase 1: Management Mock Tests Only
   makeExam(
     "cmat",
-    "CMAT",
+    "CMAT 2027",
     "management",
     "Management",
     "Common Management Admission Test conducted by NTA.",
@@ -193,7 +123,7 @@ export const EXAMS: ExamInfo[] = [
   ),
   makeExam(
     "mat",
-    "MAT",
+    "Feb MAT",
     "management",
     "Management",
     "Management Aptitude Test by AIMA.",
@@ -208,40 +138,6 @@ export const EXAMS: ExamInfo[] = [
       { name: "Economic & Business Environment", questions: 30, durationMin: null },
     ],
     "https://mat.aima.in"
-  ),
-  makeExam(
-    "atma",
-    "ATMA",
-    "management",
-    "Management",
-    "AIMS Test for Management Admissions.",
-    180,
-    180,
-    "+1 for correct, -0.25 for wrong",
-    [
-      { name: "Analytical Reasoning I & II", questions: 60, durationMin: 60 },
-      { name: "Quantitative Skills I & II", questions: 60, durationMin: 60 },
-      { name: "Verbal Skills I & II", questions: 60, durationMin: 60 },
-    ],
-    "https://www.atmaaims.com",
-    { sectionalTimeLock: true }
-  ),
-  makeExam(
-    "srcc-gbo",
-    "SRCC GBO",
-    "management",
-    "Management",
-    "Shri Ram College of Commerce Global Business Operations.",
-    160,
-    120,
-    "+4 for correct, -1 for wrong",
-    [
-      { name: "English Comprehension & Language", questions: 40, durationMin: null },
-      { name: "Quantitative Ability", questions: 40, durationMin: null },
-      { name: "Logical Ability", questions: 40, durationMin: null },
-      { name: "Data Interpretation", questions: 40, durationMin: null },
-    ],
-    "https://www.srcc.edu"
   ),
   makeExam(
     "mah-mba-cet",
@@ -260,62 +156,12 @@ export const EXAMS: ExamInfo[] = [
     ],
     "https://cetcell.mahacet.org"
   ),
-
-  // Undergraduate / Postgraduate
-  makeExam(
-    "mah-cet-ug",
-    "MAH CET UG",
-    "ug-pg",
-    "Undergraduate / Postgraduate",
-    "Maharashtra Undergraduate Common Entrance Test (BBA/BMS/BCA).",
-    100,
-    90,
-    "+1 for correct, no negative marking",
-    [
-      { name: "English Language", questions: 40, durationMin: null },
-      { name: "Reasoning (Verbal & Arithmetic)", questions: 30, durationMin: null },
-      { name: "General Knowledge & Awareness", questions: 15, durationMin: null },
-      { name: "Computer Basics", questions: 15, durationMin: null },
-    ],
-    "https://cetcell.mahacet.org"
-  ),
-  makeExam(
-    "ipu-cet",
-    "IPU CET",
-    "ug-pg",
-    "Undergraduate / Postgraduate",
-    "Guru Gobind Singh Indraprastha University Common Entrance Test.",
-    100,
-    150,
-    "+4 for correct, -1 for wrong",
-    [
-      { name: "English Language & Comprehension", questions: 25, durationMin: null },
-      { name: "General Awareness", questions: 25, durationMin: null },
-      { name: "Logical & Analytical Ability", questions: 25, durationMin: null },
-      { name: "Aptitude / Domain", questions: 25, durationMin: null },
-    ],
-    "https://ipu.ac.in"
-  ),
-  makeExam(
-    "cuet-ug",
-    "CUET UG",
-    "ug-pg",
-    "Undergraduate / Postgraduate",
-    "Common University Entrance Test for Central Universities (UG).",
-    50,
-    60,
-    "+5 for correct, -1 for wrong",
-    [
-      { name: "Language / Domain / General Test", questions: 50, durationMin: 60 },
-    ],
-    "https://exams.nta.ac.in/CUET-UG/"
-  ),
   makeExam(
     "cuet-pg",
     "CUET PG",
-    "ug-pg",
-    "Undergraduate / Postgraduate",
-    "Common University Entrance Test for Postgraduate programmes.",
+    "management",
+    "Management",
+    "Common University Entrance Test for Postgraduate Management programmes.",
     75,
     105,
     "+4 for correct, -1 for wrong",
@@ -324,157 +170,22 @@ export const EXAMS: ExamInfo[] = [
     ],
     "https://exams.nta.ac.in/CUET-PG/"
   ),
-
-  // Engineering
   makeExam(
-    "jee-main",
-    "JEE Main",
-    "engineering",
-    "Engineering",
-    "Joint Entrance Examination (Main) for NITs, IIITs, and GFTIs.",
-    75,
-    180,
+    "srcc-gbo",
+    "SRCC GBO",
+    "management",
+    "Management",
+    "Shri Ram College of Commerce Global Business Operations.",
+    160,
+    120,
     "+4 for correct, -1 for wrong",
     [
-      { name: "Physics", questions: 25, durationMin: null },
-      { name: "Chemistry", questions: 25, durationMin: null },
-      { name: "Mathematics", questions: 25, durationMin: null },
+      { name: "English Comprehension & Language", questions: 40, durationMin: null },
+      { name: "Quantitative Ability", questions: 40, durationMin: null },
+      { name: "Logical Ability", questions: 40, durationMin: null },
+      { name: "Data Interpretation", questions: 40, durationMin: null },
     ],
-    "https://jeemain.nta.nic.in"
-  ),
-  makeExam(
-    "jee-advanced",
-    "JEE Advanced",
-    "engineering",
-    "Engineering",
-    "Joint Entrance Examination (Advanced) for IIT admissions.",
-    54,
-    180,
-    "Variable marking (Single, Multiple, Numerical)",
-    [
-      { name: "Physics", questions: 18, durationMin: null },
-      { name: "Chemistry", questions: 18, durationMin: null },
-      { name: "Mathematics", questions: 18, durationMin: null },
-    ],
-    "https://jeeadv.ac.in"
-  ),
-  makeExam(
-    "bitsat",
-    "BITSAT",
-    "engineering",
-    "Engineering",
-    "BITS Admission Test for Pilani, Goa, and Hyderabad campuses.",
-    130,
-    180,
-    "+3 for correct, -1 for wrong",
-    [
-      { name: "Physics", questions: 30, durationMin: null },
-      { name: "Chemistry", questions: 30, durationMin: null },
-      { name: "English & Logical Reasoning", questions: 30, durationMin: null },
-      { name: "Mathematics", questions: 40, durationMin: null },
-    ],
-    "https://www.bitsadmission.com"
-  ),
-  makeExam(
-    "srmjeee",
-    "SRMJEEE",
-    "engineering",
-    "Engineering",
-    "SRM Joint Engineering Entrance Examination.",
-    125,
-    150,
-    "+1 for correct, no negative marking",
-    [
-      { name: "Physics", questions: 35, durationMin: null },
-      { name: "Chemistry", questions: 35, durationMin: null },
-      { name: "Mathematics", questions: 40, durationMin: null },
-      { name: "English & Aptitude", questions: 15, durationMin: null },
-    ],
-    "https://www.srmist.edu.in"
-  ),
-  makeExam(
-    "viteee",
-    "VITEEE",
-    "engineering",
-    "Engineering",
-    "Vellore Institute of Technology Engineering Entrance Exam.",
-    125,
-    150,
-    "+1 for correct, no negative marking",
-    [
-      { name: "Mathematics", questions: 40, durationMin: null },
-      { name: "Physics", questions: 35, durationMin: null },
-      { name: "Chemistry", questions: 35, durationMin: null },
-      { name: "Aptitude & English", questions: 15, durationMin: null },
-    ],
-    "https://viteee.vit.ac.in"
-  ),
-
-  // Medical
-  makeExam(
-    "neet-ug",
-    "NEET UG",
-    "medical",
-    "Medical",
-    "National Eligibility cum Entrance Test for MBBS/BDS.",
-    180,
-    180,
-    "+4 for correct, -1 for wrong",
-    [
-      { name: "Physics", questions: 45, durationMin: null },
-      { name: "Chemistry", questions: 45, durationMin: null },
-      { name: "Biology (Botany & Zoology)", questions: 90, durationMin: null },
-    ],
-    "https://neet.nta.nic.in"
-  ),
-  makeExam(
-    "neet-pg",
-    "NEET PG",
-    "medical",
-    "Medical",
-    "National Eligibility cum Entrance Test for MD/MS/PG Diploma.",
-    200,
-    210,
-    "+4 for correct, -1 for wrong",
-    [
-      { name: "Pre-Clinical, Para-Clinical & Clinical", questions: 200, durationMin: 210 },
-    ],
-    "https://natboard.edu.in",
-    { sectionalTimeLock: true }
-  ),
-
-  // Law
-  makeExam(
-    "clat-ug",
-    "CLAT UG",
-    "law",
-    "Law",
-    "Common Law Admission Test for National Law Universities (UG).",
-    120,
-    120,
-    "+1 for correct, -0.25 for wrong",
-    [
-      { name: "English Language", questions: 24, durationMin: null },
-      { name: "Current Affairs & GK", questions: 30, durationMin: null },
-      { name: "Legal Reasoning", questions: 30, durationMin: null },
-      { name: "Logical Reasoning", questions: 24, durationMin: null },
-      { name: "Quantitative Techniques", questions: 12, durationMin: null },
-    ],
-    "https://consortiumofnlus.ac.in"
-  ),
-  makeExam(
-    "clat-pg",
-    "CLAT PG",
-    "law",
-    "Law",
-    "Common Law Admission Test for LLM programmes at NLUs.",
-    120,
-    120,
-    "+1 for correct, -0.25 for wrong",
-    [
-      { name: "Constitutional & Other Law Areas", questions: 120, durationMin: 120 },
-    ],
-    "https://consortiumofnlus.ac.in"
+    "https://www.srcc.edu"
   ),
 ];
 

@@ -66,9 +66,6 @@ export default function MockTestsPage() {
   const tabs: TabCategory[] = [
     "All",
     "Management",
-    "Undergraduate",
-    "Medical",
-    "Other Postgraduate",
   ];
 
   return (
@@ -80,7 +77,7 @@ export default function MockTestsPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#4F46E5]">
                 <Sparkles className="h-3.5 w-3.5" strokeWidth={1.75} />
-                21 Entrance Exams
+                5 Management Exams (Phase 1)
               </span>
               <h1 className="mt-3 font-heading text-[30px] font-extrabold tracking-tight text-[#0B1020] sm:text-[40px]">
                 Free Mock Tests

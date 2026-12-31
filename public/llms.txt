@@ -1,0 +1,15 @@
+# PrepPulse — Free Management Mock Tests (Phase 1)
+
+> Realistic computer-based mock tests for Indian Management entrance exams with server-synced timers, question palettes, and instant scorecards.
+
+## Active Phase 1 Mock Tests
+- [CMAT 2027 Free Mock Test](https://preppulse.example/exams/cmat): 100 questions, 180 minutes, +4/-1 marking. Sections: Quantitative Techniques & DI, Logical Reasoning, Language Comprehension, General Awareness, Innovation & Entrepreneurship.
+- [Feb MAT Free Mock Test](https://preppulse.example/exams/mat): 150 questions, 120 minutes, +1/-0.25 marking. Sections: Language Comprehension, Intelligence & Critical Reasoning, Mathematical Skills, Data Analysis & Sufficiency, Economic & Business Environment.
+- [MAH MBA CET Free Mock Test](https://preppulse.example/exams/mah-mba-cet): 200 questions, 150 minutes, +1/0 marking (no negative marking). Sections: Logical Reasoning, Abstract Reasoning, Quantitative Aptitude, Verbal Ability & RC.
+- [CUET PG Free Mock Test](https://preppulse.example/exams/cuet-pg): 75 questions, 105 minutes, +4/-1 marking. Section: Domain Knowledge.
+- [SRCC GBO Free Mock Test](https://preppulse.example/exams/srcc-gbo): 160 questions, 120 minutes, +4/-1 marking. Sections: English Comprehension & Language, Quantitative Ability, Logical Ability, Data Interpretation.
+
+## Key Pages
+- [All Free Mock Tests](/mock-tests)
+- [Exam Dates & Schedule](/exam-dates)
+- [Preparation Blogs](/blogs)

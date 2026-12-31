@@ -26,9 +26,35 @@ export async function generateMetadata({
   const { slug } = await params;
   const exam = getExamBySlug(slug);
   if (!exam) return { title: `Exam Not Found — ${BRAND_NAME}` };
+
+  const title = `${exam.name} Free Mock Test, Exam Pattern & Syllabus`;
+  const description = `${exam.shortDescription} Practice free ${exam.name} computer-based mock tests (${exam.totalQuestions} questions, ${exam.totalDurationMin} mins, ${exam.markingSummary}) with instant scorecards.`;
+
   return {
-    title: `${exam.name} Free Mock Test, Pattern & Rules — ${BRAND_NAME}`,
-    description: `${exam.shortDescription} Practice with free ${exam.name} computer-based mock tests.`,
+    title,
+    description,
+    keywords: [
+      `${exam.name} mock test`,
+      `${exam.name} free mock test`,
+      `${exam.name} online test series`,
+      `${exam.name} exam pattern`,
+      `${exam.name} syllabus`,
+      `${exam.categoryName} entrance mock test`,
+    ],
+    alternates: {
+      canonical: `/exams/${exam.slug}`,
+    },
+    openGraph: {
+      title: `${title} | ${BRAND_NAME}`,
+      description,
+      url: `/exams/${exam.slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary",
+      title: `${title} | ${BRAND_NAME}`,
+      description,
+    },
   };
 }
 
@@ -41,10 +67,66 @@ export default async function ExamPage({
   const exam = getExamBySlug(slug);
   if (!exam) notFound();
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://preppulse.example";
+  const faqs = [
+    {
+      q: `How many questions and minutes are in the ${exam.name} mock test?`,
+      a: `The ${exam.name} mock test has ${exam.totalQuestions} questions to be completed in ${exam.totalDurationMin} minutes.`,
+    },
+    {
+      q: `What is the marking scheme for ${exam.name}?`,
+      a: `${exam.name} follows the marking scheme: ${exam.markingSummary}.`,
+    },
+    {
+      q: `Is the ${exam.name} mock test on ${BRAND_NAME} free?`,
+      a: `Yes, you can take the full-length ${exam.name} computer-based mock test for free with instant scorecards and analytics.`,
+    },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: exam.categoryName, item: `${siteUrl}/mock-tests` },
+          { "@type": "ListItem", position: 3, name: exam.name, item: `${siteUrl}/exams/${exam.slug}` },
+        ],
+      },
+      {
+        "@type": "Course",
+        name: `${exam.name} Free Mock Test Series`,
+        description: exam.overview,
+        provider: {
+          "@type": "Organization",
+          name: BRAND_NAME,
+          url: siteUrl,
+        },
+        isAccessibleForFree: true,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <>
       <Navbar />
       <main className="flex-1 bg-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#475569]">
             <Link href="/" className="hover:text-[#0F172A]">
@@ -217,6 +299,24 @@ export default async function ExamPage({
                     Start Free Mock
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Frequently Asked Questions (AEO / GEO) */}
+          <section className="mt-12 border-t border-[#E2E8F0] pt-10">
+            <h2 className="text-xl font-bold text-[#0F172A]">
+              {exam.name} Mock Test FAQs
+            </h2>
+            <div className="mt-4 space-y-4">
+              {faqs.map((item) => (
+                <div
+                  key={item.q}
+                  className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
+                >
+                  <h3 className="text-sm font-bold text-[#0F172A]">{item.q}</h3>
+                  <p className="mt-1.5 text-sm text-[#475569]">{item.a}</p>
                 </div>
               ))}
             </div>
