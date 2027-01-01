@@ -21,8 +21,7 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
                 </p>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#475569]">
-                Mock test preparation for Management, Undergraduate, and Medical
-                entrance exams.
+                Mock test preparation for Management entrance exams.
               </p>
               <a
                 href="tel:+919560020771"
@@ -113,7 +112,7 @@ export function Footer({ defaultExam }: { defaultExam?: string }) {
           </div>
 
           <div className="mt-6 flex flex-col items-start justify-between gap-2 border-t border-[#E8EAF2] pt-6 text-xs text-[#64748B] sm:flex-row sm:items-center">
-            <p>© 2026 {BRAND_NAME}. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
             <p>Built for Indian entrance exam aspirants.</p>
           </div>
         </div>

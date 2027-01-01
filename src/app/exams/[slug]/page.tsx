@@ -245,6 +245,42 @@ export default async function ExamPage({
             </p>
           </section>
 
+          {/* Syllabus */}
+          <section className="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-6">
+            <h2 className="text-lg font-bold text-[#0F172A]">Syllabus</h2>
+            {/* TODO: Confirm official topic-wise syllabus breakdown for {exam.name} */}
+            <p className="mt-2 text-sm text-[#475569]">
+              {exam.name} covers {exam.sections.map((s) => s.name).join(", ")}.
+            </p>
+          </section>
+
+          {/* Section-wise Tips */}
+          <section className="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-6">
+            <h2 className="text-lg font-bold text-[#0F172A]">Section-wise tips</h2>
+            {/* TODO: Add verified section-wise preparation tips for {exam.name} */}
+            <ul className="mt-3 space-y-2 text-sm text-[#475569]">
+              {exam.sections.map((sec) => (
+                <li key={sec.name}>
+                  <span className="font-semibold text-[#0F172A]">{sec.name}:</span>{" "}
+                  Focus on accuracy across all {sec.questions} questions and manage time effectively.
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Key Dates */}
+          <section className="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-6">
+            <h2 className="text-lg font-bold text-[#0F172A]">Key dates</h2>
+            {/* TODO: Add confirmed registration, admit card, and exam dates for {exam.name} */}
+            <p className="mt-2 text-sm text-[#475569]">
+              Check the latest schedule on{" "}
+              <Link href="/exam-dates" className="font-semibold text-[#4F46E5] hover:underline">
+                Exam Dates
+              </Link>{" "}
+              or the official portal.
+            </p>
+          </section>
+
           {/* Rules */}
           <section className="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-6">
             <h2 className="flex items-center gap-2 text-lg font-bold text-[#0F172A]">

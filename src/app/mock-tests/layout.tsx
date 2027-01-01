@@ -2,10 +2,19 @@ import type { Metadata } from "next";
 import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: `Free Management Mock Tests — CMAT, MAT, MAH MBA CET, CUET PG, SRCC GBO`,
-  description: `Practice full-length computer-based mock tests for CMAT 2027, Feb MAT, MAH MBA CET, CUET PG, and SRCC GBO with instant scorecards and detailed solutions on ${BRAND_NAME}.`,
+  title: {
+    absolute: `MBA Entrance Exam Mock Test Free 2027 | ${BRAND_NAME}`,
+  },
+  description:
+    "Free MBA entrance exam mock tests for MAH MBA CET, CMAT, MAT, CUET PG and SRCC GBO 2027. Real exam timer and instant scorecard.",
   alternates: {
     canonical: "/mock-tests",
+  },
+  openGraph: {
+    title: `MBA Entrance Exam Mock Test Free 2027 | ${BRAND_NAME}`,
+    description:
+      "Free MBA entrance exam mock tests for MAH MBA CET, CMAT, MAT, CUET PG and SRCC GBO 2027. Real exam timer and instant scorecard.",
+    url: "/mock-tests",
   },
 };
 

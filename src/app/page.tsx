@@ -52,8 +52,11 @@ export default function HomePage() {
                 Management Entrance Mock Tests · Phase 1
               </span>
               <h1 className="mt-4 text-4xl font-bold tracking-tight text-[#0F172A] sm:text-5xl">
-                Practise Like It&apos;s Exam Day
+                Free MBA Mock Test &amp; Entrance Exam Practice
               </h1>
+              <p className="mt-2 text-lg font-semibold text-[#4F46E5]">
+                Practise Like It&apos;s Exam Day
+              </p>
               <p className="mt-4 text-base text-[#475569] sm:text-lg">
                 Free computer-based mock tests for CMAT 2027, Feb MAT, MAH MBA CET,
                 CUET PG, and SRCC GBO—with instant scorecards.
@@ -61,7 +64,7 @@ export default function HomePage() {
 
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href="/mock-tests" className="btn-primary">
-                  Take a Free Mock Test
+                  Explore Free MBA Mock Tests
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
                 <Link href="/exam-dates" className="btn-secondary">

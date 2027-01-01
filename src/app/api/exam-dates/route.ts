@@ -20,7 +20,7 @@ const DEFAULT_OFFICIAL_DATES: ExamDateOverride[] = [
     regEnd: "2027-01-15",
     examDate: "2027-01-28",
     fee: "₹1,200 (General) / ₹1,000 (Reserved)",
-    lastVerified: "2026-12-31",
+    lastVerified: "2027-01-01",
   },
   {
     slug: "cmat-2027",
@@ -28,7 +28,7 @@ const DEFAULT_OFFICIAL_DATES: ExamDateOverride[] = [
     regEnd: "2026-12-25",
     examDate: "2027-02-11",
     fee: "₹2,500 (Gen Male) / ₹1,250 (Female/Reserved)",
-    lastVerified: "2026-12-31",
+    lastVerified: "2027-01-01",
   },
   {
     slug: "srcc-gbo",
@@ -36,7 +36,7 @@ const DEFAULT_OFFICIAL_DATES: ExamDateOverride[] = [
     regEnd: "2027-01-31",
     examDate: "2027-02-27",
     fee: "₹2,500 (General) / ₹1,500 (Reserved)",
-    lastVerified: "2026-12-31",
+    lastVerified: "2027-01-01",
   },
   {
     slug: "feb-mat",
@@ -44,7 +44,7 @@ const DEFAULT_OFFICIAL_DATES: ExamDateOverride[] = [
     regEnd: "2027-02-25",
     examDate: "2027-03-07",
     fee: "₹2,100 (Single Mode)",
-    lastVerified: "2026-12-31",
+    lastVerified: "2027-01-01",
   },
   {
     slug: "cuet-pg",
@@ -52,7 +52,7 @@ const DEFAULT_OFFICIAL_DATES: ExamDateOverride[] = [
     regEnd: "2027-01-25",
     examDate: "2027-03-02",
     fee: "₹1,400 (General, up to 2 papers)",
-    lastVerified: "2026-12-31",
+    lastVerified: "2027-01-01",
   },
 ];
 

@@ -77,18 +77,26 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: BRAND_NAME,
-              url: SITE_URL,
-              description: BRAND_TAGLINE,
-              potentialAction: {
-                "@type": "SearchAction",
-                target: `${SITE_URL}/mock-tests?q={search_term_string}`,
-                "query-input": "required name=search_term_string",
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: BRAND_NAME,
+                url: SITE_URL,
               },
-            }),
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: BRAND_NAME,
+                url: SITE_URL,
+                description: BRAND_TAGLINE,
+                potentialAction: {
+                  "@type": "SearchAction",
+                  target: `${SITE_URL}/mock-tests?q={search_term_string}`,
+                  "query-input": "required name=search_term_string",
+                },
+              },
+            ]),
           }}
         />
         {children}

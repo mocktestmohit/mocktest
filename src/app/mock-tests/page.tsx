@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Search,
@@ -150,12 +151,12 @@ export default function MockTestsPage() {
                 Management Exams
               </span>
               <h1 className="mt-3 font-heading text-[30px] font-extrabold tracking-tight text-[#0B1020] sm:text-[40px]">
-                {activeExamCard ? activeExamCard.label : "Management Mock Tests"}
+                {activeExamCard ? activeExamCard.label : "Free MBA Entrance Exam Mock Test 2027"}
               </h1>
               <p className="mt-1.5 text-base text-[#475569]">
                 {activeExamCard
-                  ? "Select any of the 10 mock tests below to start."
-                  : "Choose an exam to view its 10 free mock tests."}
+                  ? `Select from ${activeExamCard.exam.availableMocks.length} free mock test${activeExamCard.exam.availableMocks.length === 1 ? "" : "s"} below to start.`
+                  : "Practice free full-length MBA entrance exam mock tests for MAH MBA CET, CMAT, MAT, CUET PG, and SRCC GBO 2027 with real exam timers and instant scorecards."}
               </p>
             </div>
 
@@ -192,7 +193,7 @@ export default function MockTestsPage() {
                         Management
                       </span>
                       <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-[#15803D]">
-                        10 Free Mocks
+                        {card.exam.availableMocks.length} Free Mock{card.exam.availableMocks.length === 1 ? "" : "s"}
                       </span>
                     </div>
                     <h2 className="mt-4 font-heading text-xl font-extrabold text-[#0B1020]">
@@ -202,9 +203,18 @@ export default function MockTestsPage() {
                       {card.exam.shortDescription}
                     </p>
                   </div>
-                  <div className="mt-6 inline-flex items-center font-heading text-sm font-bold text-[#4F46E5]">
-                    View 10 Mock Tests
-                    <ArrowRight className="ml-1.5 h-4 w-4" strokeWidth={1.75} />
+                  <div className="mt-6 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center font-heading text-sm font-bold text-[#4F46E5]">
+                      Open Mock Tests
+                      <ArrowRight className="ml-1.5 h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                    <Link
+                      href={`/exams/${card.exam.slug}`}
+                      onClick={(e: React.MouseEvent) => e.stopPropagation()}
+                      className="text-xs font-semibold text-[#475569] underline-offset-2 hover:text-[#4F46E5] hover:underline"
+                    >
+                      Exam details
+                    </Link>
                   </div>
                 </button>
               ))}
@@ -283,6 +293,84 @@ export default function MockTestsPage() {
               </div>
             </div>
           )}
+
+          {/* Exam Comparison Table */}
+          <section className="mt-14 rounded-2xl border border-[#E8EAF2] bg-white p-6">
+            <h2 className="font-heading text-2xl font-bold text-[#0B1020]">
+              MBA entrance exam pattern comparison
+            </h2>
+            <p className="mt-1.5 text-sm text-[#475569]">
+              Compare question count, duration, and marking scheme across all available exams.
+            </p>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-[#E8EAF2] text-xs font-semibold text-[#475569]">
+                    <th className="py-3 pr-4">Exam</th>
+                    <th className="py-3 px-4">Questions</th>
+                    <th className="py-3 px-4">Time</th>
+                    <th className="py-3 px-4">Marking</th>
+                    <th className="py-3 pl-4">Dates</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {EXAMS.map((exam) => (
+                    <tr key={exam.slug} className="border-b border-[#E8EAF2] last:border-b-0">
+                      <td className="py-3 pr-4 font-semibold text-[#0B1020]">
+                        <Link href={`/exams/${exam.slug}`} className="text-[#4F46E5] hover:underline">
+                          {exam.name}
+                        </Link>
+                      </td>
+                      <td className="py-3 px-4 text-[#475569]">{exam.totalQuestions}</td>
+                      <td className="py-3 px-4 text-[#475569]">{exam.totalDurationMin} mins</td>
+                      <td className="py-3 px-4 text-[#475569]">{exam.markingSummary}</td>
+                      <td className="py-3 pl-4">
+                        <Link href="/exam-dates" className="text-[#4F46E5] hover:underline">
+                          Check exam dates
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* How to Analyse Mocks */}
+          <section className="mt-10 rounded-2xl border border-[#E8EAF2] bg-white p-6">
+            <h2 className="font-heading text-2xl font-bold text-[#0B1020]">
+              How to analyse your MBA mock test
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#475569]">
+              Taking a mock test is only half the work. After submitting, review your instant scorecard to separate conceptual gaps from time-management errors:
+            </p>
+            <ul className="mt-4 space-y-2 text-sm text-[#475569]">
+              <li>1. Re-attempt unattempted and wrong questions without a timer before checking solutions.</li>
+              <li>2. Track accuracy by section to spot high-yield topics that need revision.</li>
+              <li>3. Note questions where you spent too much time and practice skipping them earlier.</li>
+            </ul>
+          </section>
+
+          {/* Visible FAQs */}
+          <section className="mt-10 rounded-2xl border border-[#E8EAF2] bg-white p-6">
+            <h2 className="font-heading text-2xl font-bold text-[#0B1020]">
+              Frequently asked questions
+            </h2>
+            <div className="mt-4 space-y-4">
+              <div>
+                <h3 className="font-semibold text-[#0B1020]">Are these MBA entrance exam mock tests free?</h3>
+                <p className="mt-1 text-sm text-[#475569]">
+                  Yes. You can take full-length computer-based mock tests for MAH MBA CET, CMAT 2027, Feb MAT, CUET PG, and SRCC GBO with instant scorecards at no cost.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#0B1020]">Do the mocks follow the latest exam pattern?</h3>
+                <p className="mt-1 text-sm text-[#475569]">
+                  Yes. Each mock test is aligned with the exam&apos;s current question count, duration, and marking scheme.
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
       </main>
       <Footer />

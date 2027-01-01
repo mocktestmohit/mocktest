@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/calculators/cmat-score-calculator',
     '/calculators/xat-score-calculator',
     '/calculators/cuet-pg-score-calculator',
-    '/blogs',
     '/contact',
     '/about',
     '/privacy',

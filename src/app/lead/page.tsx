@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { LeadFormClient } from "@/components/LeadFormClient";
+
+export const metadata: Metadata = {
+  title: "Verify & Start Mock Test",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function LeadPage() {
   return (

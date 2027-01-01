@@ -149,7 +149,7 @@ export default function ExamDatesPage() {
             examDate: "2027-01-20",
             fee: "To be announced",
             officialUrl: ex.officialSourceUrl,
-            lastVerified: "2026-12-31",
+            lastVerified: "2027-01-01",
           };
         }
         const official = OFFICIAL_2027_DATES[ex.slug];
