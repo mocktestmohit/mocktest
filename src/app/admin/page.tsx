@@ -6,14 +6,53 @@ import { getSupabaseServiceClient } from '@/lib/supabase/server';
 export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboardPage() {
-  const session = await requireAdmin(['SUPER_ADMIN', 'CONTENT_EDITOR']);
-  const service = getSupabaseServiceClient();
+  let session;
+  let mockTests: Array<{
+    id: string;
+    title: string;
+    slug: string;
+    is_published: boolean;
+    is_free: boolean;
+    created_at: string;
+    exams: { name?: string } | { name?: string }[] | null;
+  }> | null = null;
+  let loadError: string | null = null;
 
-  const { data: mockTests } = await service
-    .from('mock_tests')
-    .select('id, title, slug, is_published, is_free, created_at, exams(name)')
-    .order('created_at', { ascending: false })
-    .limit(25);
+  try {
+    session = await requireAdmin(['SUPER_ADMIN', 'CONTENT_EDITOR']);
+    const service = getSupabaseServiceClient();
+
+    const { data, error } = await service
+      .from('mock_tests')
+      .select('id, title, slug, is_published, is_free, created_at, exams(name)')
+      .order('created_at', { ascending: false })
+      .limit(25);
+
+    if (error) {
+      loadError = error.message;
+    } else {
+      mockTests = data;
+    }
+  } catch (err: unknown) {
+    const e = err as { digest?: string; message?: string };
+    if (e?.digest?.startsWith('NEXT_REDIRECT')) {
+      throw err;
+    }
+    loadError = e?.message || 'Unknown server error';
+  }
+
+  if (loadError || !session) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <div className="max-w-lg w-full bg-white rounded-xl border border-red-200 p-6">
+          <h1 className="text-lg font-semibold text-red-700 mb-2">Admin Page Error</h1>
+          <p className="text-sm text-slate-700 font-mono bg-red-50 p-3 rounded-lg break-words">
+            {loadError || 'Failed to load admin session.'}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50">
