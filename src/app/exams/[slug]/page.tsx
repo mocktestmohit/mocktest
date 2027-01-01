@@ -67,7 +67,7 @@ export default async function ExamPage({
   const exam = getExamBySlug(slug);
   if (!exam) notFound();
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://preppulse.example";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://testpicker.online";
   const faqs = [
     {
       q: `How many questions and minutes are in the ${exam.name} mock test?`,
