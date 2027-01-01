@@ -135,8 +135,48 @@ import { CMAT_MOCK_7_QUESTIONS } from "./cmat-mock-7-questions";
 import { CMAT_MOCK_8_QUESTIONS } from "./cmat-mock-8-questions";
 import { CMAT_MOCK_9_QUESTIONS } from "./cmat-mock-9-questions";
 import { CMAT_MOCK_10_QUESTIONS } from "./cmat-mock-10-questions";
+import { CUET_PG_MOCK_1_QUESTIONS } from "./cuet-pg-mock-1-questions";
+import { CUET_PG_MOCK_2_QUESTIONS } from "./cuet-pg-mock-2-questions";
+import { CUET_PG_MOCK_3_QUESTIONS } from "./cuet-pg-mock-3-questions";
+import { CUET_PG_MOCK_4_QUESTIONS } from "./cuet-pg-mock-4-questions";
+import { CUET_PG_MOCK_5_QUESTIONS } from "./cuet-pg-mock-5-questions";
+import { CUET_PG_MOCK_6_QUESTIONS } from "./cuet-pg-mock-6-questions";
+import { CUET_PG_MOCK_7_QUESTIONS } from "./cuet-pg-mock-7-questions";
+import { CUET_PG_MOCK_8_QUESTIONS } from "./cuet-pg-mock-8-questions";
+import { CUET_PG_MOCK_9_QUESTIONS } from "./cuet-pg-mock-9-questions";
+import { CUET_PG_MOCK_10_QUESTIONS } from "./cuet-pg-mock-10-questions";
 
 export function getQuestionsForMock(mockSlug?: string): SampleQuestion[] {
+  if (mockSlug === "cuet-pg-mock-1" || mockSlug === "cuet-pg-free-mock-1") {
+    return CUET_PG_MOCK_1_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-2" || mockSlug === "cuet-pg-free-mock-2") {
+    return CUET_PG_MOCK_2_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-3" || mockSlug === "cuet-pg-free-mock-3") {
+    return CUET_PG_MOCK_3_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-4" || mockSlug === "cuet-pg-free-mock-4") {
+    return CUET_PG_MOCK_4_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-5" || mockSlug === "cuet-pg-free-mock-5") {
+    return CUET_PG_MOCK_5_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-6" || mockSlug === "cuet-pg-free-mock-6") {
+    return CUET_PG_MOCK_6_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-7" || mockSlug === "cuet-pg-free-mock-7") {
+    return CUET_PG_MOCK_7_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-8" || mockSlug === "cuet-pg-free-mock-8") {
+    return CUET_PG_MOCK_8_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-9" || mockSlug === "cuet-pg-free-mock-9") {
+    return CUET_PG_MOCK_9_QUESTIONS;
+  }
+  if (mockSlug === "cuet-pg-mock-10" || mockSlug === "cuet-pg-free-mock-10") {
+    return CUET_PG_MOCK_10_QUESTIONS;
+  }
   if (mockSlug === "cmat-mock-1" || mockSlug === "cmat-free-mock-1") {
     return CMAT_MOCK_1_QUESTIONS;
   }
