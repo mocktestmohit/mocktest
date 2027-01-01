@@ -145,6 +145,16 @@ import { CUET_PG_MOCK_7_QUESTIONS } from "./cuet-pg-mock-7-questions";
 import { CUET_PG_MOCK_8_QUESTIONS } from "./cuet-pg-mock-8-questions";
 import { CUET_PG_MOCK_9_QUESTIONS } from "./cuet-pg-mock-9-questions";
 import { CUET_PG_MOCK_10_QUESTIONS } from "./cuet-pg-mock-10-questions";
+import { SRCC_GBO_MOCK_1_QUESTIONS } from "./srcc-gbo-mock-1-questions";
+import { SRCC_GBO_MOCK_2_QUESTIONS } from "./srcc-gbo-mock-2-questions";
+import { SRCC_GBO_MOCK_3_QUESTIONS } from "./srcc-gbo-mock-3-questions";
+import { SRCC_GBO_MOCK_4_QUESTIONS } from "./srcc-gbo-mock-4-questions";
+import { SRCC_GBO_MOCK_5_QUESTIONS } from "./srcc-gbo-mock-5-questions";
+import { SRCC_GBO_MOCK_6_QUESTIONS } from "./srcc-gbo-mock-6-questions";
+import { SRCC_GBO_MOCK_7_QUESTIONS } from "./srcc-gbo-mock-7-questions";
+import { SRCC_GBO_MOCK_8_QUESTIONS } from "./srcc-gbo-mock-8-questions";
+import { SRCC_GBO_MOCK_9_QUESTIONS } from "./srcc-gbo-mock-9-questions";
+import { SRCC_GBO_MOCK_10_QUESTIONS } from "./srcc-gbo-mock-10-questions";
 
 export function getQuestionsForMock(mockSlug?: string): SampleQuestion[] {
   if (mockSlug === "cuet-pg-mock-1" || mockSlug === "cuet-pg-free-mock-1") {
@@ -176,6 +186,36 @@ export function getQuestionsForMock(mockSlug?: string): SampleQuestion[] {
   }
   if (mockSlug === "cuet-pg-mock-10" || mockSlug === "cuet-pg-free-mock-10") {
     return CUET_PG_MOCK_10_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-1" || mockSlug === "srcc-gbo-free-mock-1") {
+    return SRCC_GBO_MOCK_1_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-2" || mockSlug === "srcc-gbo-free-mock-2") {
+    return SRCC_GBO_MOCK_2_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-3" || mockSlug === "srcc-gbo-free-mock-3") {
+    return SRCC_GBO_MOCK_3_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-4" || mockSlug === "srcc-gbo-free-mock-4") {
+    return SRCC_GBO_MOCK_4_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-5" || mockSlug === "srcc-gbo-free-mock-5") {
+    return SRCC_GBO_MOCK_5_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-6" || mockSlug === "srcc-gbo-free-mock-6") {
+    return SRCC_GBO_MOCK_6_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-7" || mockSlug === "srcc-gbo-free-mock-7") {
+    return SRCC_GBO_MOCK_7_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-8" || mockSlug === "srcc-gbo-free-mock-8") {
+    return SRCC_GBO_MOCK_8_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-9" || mockSlug === "srcc-gbo-free-mock-9") {
+    return SRCC_GBO_MOCK_9_QUESTIONS;
+  }
+  if (mockSlug === "srcc-gbo-mock-10" || mockSlug === "srcc-gbo-free-mock-10") {
+    return SRCC_GBO_MOCK_10_QUESTIONS;
   }
   if (mockSlug === "cmat-mock-1" || mockSlug === "cmat-free-mock-1") {
     return CMAT_MOCK_1_QUESTIONS;
