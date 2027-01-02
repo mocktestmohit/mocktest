@@ -73,6 +73,16 @@ export default function HomePage() {
                 </Link>
               </div>
 
+              <div className="mt-4 text-sm text-[#475569]">
+                New:{" "}
+                <Link
+                  href="/calculators/xat-score-calculator"
+                  className="font-semibold text-[#4F46E5] hover:underline"
+                >
+                  XAT Score Calculator 2027
+                </Link>
+              </div>
+
               <div className="mt-6">
                 <ExamSearch />
               </div>

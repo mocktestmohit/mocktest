@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
-import { BRAND_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: `XAT Score & Percentile Calculator 2027`,
-  description: `Calculate your expected XAT 2027 raw score and percentile including unattempted question penalties on ${BRAND_NAME}.`,
+  title: "XAT Score Calculator 2027: Check Your XAT Marks | TestPicker",
+  description:
+    "Free XAT 2027 score calculator with the new 12-question skip rule. Enter your answers and check your raw score instantly.",
   alternates: {
     canonical: "/calculators/xat-score-calculator",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "XAT Score Calculator 2027: Check Your XAT Marks | TestPicker",
+    description:
+      "Free XAT 2027 score calculator with the new 12-question skip rule. Enter your answers and check your raw score instantly.",
+    url: "/calculators/xat-score-calculator",
+    type: "website",
   },
 };
 
