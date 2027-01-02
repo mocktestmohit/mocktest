@@ -380,6 +380,7 @@ export default function MockTestsPage() {
           subtitle="Enter your name, mobile number, email, and location to begin."
           submitLabel="Start Mock Test"
           targetExam={pendingMock.examName}
+          onClose={() => setPendingMock(null)}
           onSuccess={() => {
             const slug = pendingMock.slug;
             setPendingMock(null);

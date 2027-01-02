@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
 
 interface QuickLeadModalProps {
   title?: string;
@@ -8,6 +9,7 @@ interface QuickLeadModalProps {
   submitLabel?: string;
   targetExam?: string;
   onSuccess: () => void;
+  onClose?: () => void;
 }
 
 export default function QuickLeadModal({
@@ -16,7 +18,16 @@ export default function QuickLeadModal({
   submitLabel = 'Continue',
   targetExam = '',
   onSuccess,
+  onClose,
 }: QuickLeadModalProps) {
+  useEffect(() => {
+    if (!onClose) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
   const [name, setName] = useState('');
   const [mobile, setMobile] = useState('');
   const [email, setEmail] = useState('');
@@ -45,9 +56,24 @@ export default function QuickLeadModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-6">
-        <h2 className="text-xl font-bold text-slate-900">{title}</h2>
+    <div
+      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+      onClick={(e) => {
+        if (onClose && e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="relative w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl p-6">
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        )}
+        <h2 className="pr-8 text-xl font-bold text-slate-900">{title}</h2>
         <p className="text-sm text-slate-600 mt-1">{subtitle}</p>
 
         {error && (
