@@ -163,10 +163,10 @@ export const EXAMS: ExamInfo[] = [
     "Management",
     "Common University Entrance Test for Postgraduate Management programmes.",
     75,
-    105,
+    90,
     "+4 for correct, -1 for wrong",
     [
-      { name: "Domain Knowledge", questions: 75, durationMin: 105 },
+      { name: "Domain Knowledge", questions: 75, durationMin: 90 },
     ],
     "https://exams.nta.ac.in/CUET-PG/"
   ),

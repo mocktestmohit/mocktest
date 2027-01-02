@@ -340,6 +340,28 @@ export default async function ExamPage({
             </div>
           </section>
 
+          {/* Preparation Guide Link for CMAT, MAT, CUET PG */}
+          {["cmat", "mat", "cuet-pg"].includes(exam.slug) && (
+            <section className="mt-10 rounded-2xl border border-[#E2E8F0] bg-[#EEF2FF]/50 p-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#4F46E5]">
+                Preparation Guide
+              </p>
+              <h2 className="mt-1 text-lg font-bold text-[#0F172A]">
+                CMAT, MAT and CUET PG 2027 Mock Test: Pattern, Dates and Practice Plan
+              </h2>
+              <p className="mt-1.5 text-sm text-[#475569]">
+                Compare exam patterns, dates, and negative marking, and follow a step-by-step practice schedule.
+              </p>
+              <Link
+                href="/blogs/cmat-mat-cuet-pg-mock-test-2027"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] hover:underline"
+              >
+                Read the full guide
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </section>
+          )}
+
           {/* Frequently Asked Questions (AEO / GEO) */}
           <section className="mt-12 border-t border-[#E2E8F0] pt-10">
             <h2 className="text-xl font-bold text-[#0F172A]">

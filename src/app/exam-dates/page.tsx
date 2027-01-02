@@ -107,7 +107,7 @@ const OFFICIAL_2027_DATES: Record<
   mat: {
     regStart: "2026-12-15",
     regEnd: "2027-02-25",
-    examDate: "2027-03-07",
+    examDate: "2027-03-07 (PBT), 2027-03-14 (CBT)",
     fee: "₹2,100 (Single Mode)",
   },
   "srcc-gbo": {
