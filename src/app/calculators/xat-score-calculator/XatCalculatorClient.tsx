@@ -14,7 +14,7 @@ import {
 type InputMode = 'url' | 'html' | 'manual';
 
 export function XatCalculatorClient() {
-  const [mode, setMode] = useState<InputMode>('manual');
+  const [mode, setMode] = useState<InputMode>('url');
   const [responseUrl, setResponseUrl] = useState('');
   const [htmlSource, setHtmlSource] = useState('');
   const [parsing, setParsing] = useState(false);
@@ -89,7 +89,7 @@ export function XatCalculatorClient() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
-          {(['manual', 'url', 'html'] as InputMode[]).map((m) => (
+          {(['url', 'html', 'manual'] as InputMode[]).map((m) => (
             <button
               key={m}
               type="button"
