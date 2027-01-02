@@ -29,12 +29,47 @@ const breadcrumbJsonLd = {
   ],
 };
 
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'What is the XAT 12 unattempted questions rule?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'In Part 1, you can leave up to 12 questions unattempted without any penalty. Beyond 12 blanks, 0.10 marks are deducted for each additional unattempted question.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is GK included in the Part 1 raw score?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. GK has no negative marking and is shown separately from your Part 1 score.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How is the XAT 2027 score calculated?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Part 1 awards +1 for each correct answer, -0.25 for each wrong answer, and -0.10 per unattempted question after the first 12 blanks. GK awards +1 per correct answer with no negative marking.',
+      },
+    },
+  ],
+};
+
 export default function XatScoreCalculatorPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Navbar />
       <main className="flex-1 bg-[#F8F9FC] px-4 py-10 sm:px-6">
@@ -51,10 +86,17 @@ export default function XatScoreCalculatorPage() {
               XAT Score Calculator 2027
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[#475569]">
-              Use this free <strong>XAT score calculator 2027</strong> to check your raw marks instantly—no login,
-              phone number, or email required. It applies the XAT 2027 marking scheme for Part 1 (including the
-              12-question unattempted rule) and shows your GK score separately.
+              Use this free <strong>XAT score calculator 2027</strong> to check your raw marks instantly. It applies
+              the XAT 2027 marking scheme for Part 1 (including the 12-question unattempted rule) and shows your GK score
+              separately.
             </p>
+
+            <div className="mt-4 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4 text-xs leading-relaxed text-[#0B1020]">
+              <strong>Quick Summary (XAT 2027 Marking):</strong> Part 1 gives <strong>+1</strong> per correct answer,{' '}
+              <strong>-0.25</strong> per wrong answer, and <strong>-0.10</strong> per unattempted question after the
+              first <strong>12 blanks</strong>. General Knowledge (GK) has <strong>no negative marking</strong> and is
+              scored separately.
+            </div>
 
             <div className="mt-6">
               <XatCalculatorClient />
